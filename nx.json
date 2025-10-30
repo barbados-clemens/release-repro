@@ -5,6 +5,13 @@
     "production": ["default"],
     "sharedGlobals": []
   },
+  "targetDefaults": {
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectName}"
+      }
+    }
+  },
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
@@ -20,5 +27,44 @@
         }
       }
     }
-  ]
+  ],
+  "release": {
+    "projects": ["libs/output/*", "apps/homefield-mcp"],
+    "projectsRelationship": "independent",
+    "releaseTagPattern": "v{version}-{projectName}",
+    "changelog": {
+      "projectChangelogs": {
+        "createRelease": "github",
+        "file": false,
+        "renderOptions": {
+          "authors": true,
+          "mapAuthorsToGitHubUsernames": true,
+          "commitReferences": true,
+          "versionTitleDate": true
+        }
+      }
+    },
+    "version": {
+      "currentVersionResolver": "git-tag",
+      "updateDependents": "never"
+    },
+    "conventionalCommits": {
+      "types": {
+        "docs": {
+          "semverBump": "none",
+          "title": "Documentation Changes"
+        },
+        "feat": {
+          "semverBump": "minor",
+          "title": "New Features"
+        },
+        "chore": {
+          "changelog": false
+        },
+        "ci": {
+          "changelog": false
+        }
+      }
+    }
+  }
 }
