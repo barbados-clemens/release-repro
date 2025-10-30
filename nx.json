@@ -29,7 +29,7 @@
     }
   ],
   "release": {
-    "projects": ["libs/output/*", "apps/homefield-mcp"],
+    "projects": ["libs/*"],
     "projectsRelationship": "independent",
     "releaseTagPattern": "v{version}-{projectName}",
     "changelog": {
@@ -45,6 +45,7 @@
       }
     },
     "version": {
+      "preVersionCommand": "npx nx run-many -t build",
       "currentVersionResolver": "git-tag",
       "updateDependents": "never"
     },
