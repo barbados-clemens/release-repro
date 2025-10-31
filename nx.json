@@ -33,6 +33,7 @@
     "projectsRelationship": "independent",
     "releaseTagPattern": "v{version}-{projectName}",
     "changelog": {
+      "automaticFromRef": true,
       "projectChangelogs": {
         "createRelease": "github",
         "file": false,
