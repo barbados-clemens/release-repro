@@ -57,6 +57,9 @@
           "semverBump": "none",
           "title": "Documentation Changes"
         },
+        "fix": {
+          "semverBump": "patch"
+        },
         "feat": {
           "semverBump": "minor",
           "title": "New Features"
