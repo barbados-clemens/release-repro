@@ -48,7 +48,8 @@
     "version": {
       "preVersionCommand": "npx nx run-many -t build",
       "currentVersionResolver": "git-tag",
-      "updateDependents": "never"
+      "updateDependents": "never",
+      "specifierSource": "conventional-commits"
     },
     "conventionalCommits": {
       "types": {
