@@ -2,7 +2,11 @@
   "name": "@release-repro/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "release": "node tools/release.mjs",
+    "release:dry-run": "node tools/release.mjs --dry-run",
+    "test:release": "node --test --test-force-exit tools/release.test.mjs"
+  },
   "private": true,
   "devDependencies": {
     "@nx/js": "21.1.2",
