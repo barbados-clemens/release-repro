@@ -6,12 +6,14 @@ import { ReleaseClient } from 'nx/release/index.js';
  * @param {object} options
  * @param {boolean} [options.dryRun=true]
  * @param {boolean} [options.verbose=false]
+ * @param {string} [options.preid] - Prerelease identifier (e.g. 'rc', 'beta')
  * @param {import('nx/release').NxReleaseConfiguration} [options.configOverrides={}]
  * @returns {Promise<{ versionResult: import('nx/release').NxReleaseVersionResult, changelogResult: import('nx/release').NxReleaseChangelogResult }>}
  */
 export async function runRelease({
   dryRun = true,
   verbose = false,
+  preid,
   configOverrides = {},
 } = {}) {
   const client = new ReleaseClient(configOverrides);
@@ -24,7 +26,10 @@ export async function runRelease({
     stageChanges: false,
   };
 
-  const versionResult = await client.releaseVersion(sharedArgs);
+  const versionResult = await client.releaseVersion({
+    ...sharedArgs,
+    ...(preid ? { preid } : {}),
+  });
 
   const changelogResult = await client.releaseChangelog({
     ...sharedArgs,

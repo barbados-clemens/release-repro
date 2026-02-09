@@ -5,7 +5,7 @@
   "scripts": {
     "release": "node tools/release.mjs",
     "release:dry-run": "node tools/release.mjs --dry-run",
-    "test:release": "node --test --test-force-exit tools/release.test.mjs"
+    "test:release": "NX_DAEMON=false node --test --test-force-exit --test-concurrency=1 tools/test/version.test.mjs tools/test/changelog.test.mjs"
   },
   "private": true,
   "devDependencies": {
