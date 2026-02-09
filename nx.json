@@ -31,7 +31,6 @@
   "release": {
     "projects": ["libs/*"],
     "projectsRelationship": "independent",
-    "releaseTagPattern": "v{version}-{projectName}",
     "changelog": {
       "automaticFromRef": true,
       "projectChangelogs": {
@@ -71,6 +70,9 @@
           "changelog": false
         }
       }
+    },
+    "releaseTag": {
+      "pattern": "v{version}-{projectName}"
     }
   }
 }
