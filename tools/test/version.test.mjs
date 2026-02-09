@@ -26,7 +26,7 @@ before(() => {
   snapshot = captureGitState();
 });
 
-describe('Scenario 1: Stable → patch/minor/major', () => {
+describe('creating stable patch/minor/major', () => {
   after(() => restoreGitState(snapshot));
 
   it('should resolve fix→patch, feat→minor, feat!→major', async () => {
@@ -35,7 +35,10 @@ describe('Scenario 1: Stable → patch/minor/major', () => {
       commits: [
         { message: `fix(${SCOPE.one}): patch fix`, project: 'one' },
         { message: `feat(${SCOPE.two}): new feature`, project: 'two' },
-        { message: `feat(${SCOPE.three})!: breaking feature`, project: 'three' },
+        {
+          message: `feat(${SCOPE.three})!: breaking feature`,
+          project: 'three',
+        },
       ],
     });
 
@@ -49,7 +52,7 @@ describe('Scenario 1: Stable → patch/minor/major', () => {
   });
 });
 
-describe('Scenario 2: Prerelease bump', () => {
+describe('prerelease bump', () => {
   after(() => restoreGitState(snapshot));
 
   it('should increment prerelease counter regardless of commit severity', async () => {
@@ -66,10 +69,13 @@ describe('Scenario 2: Prerelease bump', () => {
         commits: [
           { message: `fix(${SCOPE.one}): patch fix`, project: 'one' },
           { message: `feat(${SCOPE.two}): new feature`, project: 'two' },
-          { message: `feat(${SCOPE.three})!: breaking feature`, project: 'three' },
+          {
+            message: `feat(${SCOPE.three})!: breaking feature`,
+            project: 'three',
+          },
         ],
       },
-      { preid: 'rc' },
+      { preid: 'rc' }
     );
 
     const one = getProjectVersion(versionResult, 'one');
@@ -88,7 +94,7 @@ describe('Scenario 2: Prerelease bump', () => {
   });
 });
 
-describe('Scenario 3: No bump (docs only)', () => {
+describe('docs only changes', () => {
   after(() => restoreGitState(snapshot));
 
   it('should not bump any project when only docs commits exist', async () => {
@@ -109,7 +115,7 @@ describe('Scenario 3: No bump (docs only)', () => {
   });
 });
 
-describe('Scenario 4: Config override changes behavior', () => {
+describe('Config override changes behavior', () => {
   after(() => restoreGitState(snapshot));
 
   it('should bump when docs type is overridden to patch', async () => {
@@ -128,7 +134,7 @@ describe('Scenario 4: Config override changes behavior', () => {
             },
           },
         },
-      },
+      }
     );
 
     const one = getProjectVersion(versionResult, 'one');
